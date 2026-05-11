@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"time"
 
 	"github.com/Oliwatcher56/calendar-app/calendar"
 	"github.com/Oliwatcher56/calendar-app/events"
@@ -10,12 +9,11 @@ import (
 
 func main() {
 
-	e := events.Event{
-		Title:   "Встреча",
-		StartAt: time.Now(),
+	e, err := events.NewEvent("Module 3 done", "2026-05-12 00:55")
+	if err != nil {
+		fmt.Println("Ошибка создания события", err)
+		return
 	}
-
-	calendar.AddEvent("First event", e)
-	fmt.Println("Календарь обновлён")
-
+	calendar.AddEvent("First events", e)
+	calendar.ShowEvent()
 }
