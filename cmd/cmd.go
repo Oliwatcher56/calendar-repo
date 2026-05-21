@@ -6,9 +6,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/Oliwatcher56/calendar-app/calendar"
-	"github.com/Oliwatcher56/calendar-app/events"
-	"github.com/Oliwatcher56/calendar-app/reminder"
+	"github.com/Oliwatcher56/calendar-v-0.1.0/calendar"
+	"github.com/Oliwatcher56/calendar-v-0.1.0/events"
+	"github.com/Oliwatcher56/calendar-v-0.1.0/reminder"
 	"github.com/c-bata/go-prompt"
 	"github.com/google/shlex"
 )

@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/Oliwatcher56/calendar-app/reminder"
-	"github.com/Oliwatcher56/calendar-app/validation"
+	"github.com/Oliwatcher56/calendar-v-0.1.0/reminder"
+	"github.com/Oliwatcher56/calendar-v-0.1.0/validation"
 	"github.com/araddon/dateparse"
 	"github.com/google/uuid"
 )

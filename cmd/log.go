@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/Oliwatcher56/calendar-app/storage"
+	"github.com/Oliwatcher56/calendar-v-0.1.0/storage"
 )
 
 type CommandLog struct {

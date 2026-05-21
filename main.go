@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/Oliwatcher56/calendar-app/calendar"
-	"github.com/Oliwatcher56/calendar-app/cmd"
-	"github.com/Oliwatcher56/calendar-app/storage"
+	"github.com/Oliwatcher56/calendar-v-0.1.0/calendar"
+	"github.com/Oliwatcher56/calendar-v-0.1.0/cmd"
+	"github.com/Oliwatcher56/calendar-v-0.1.0/storage"
 )
 
 func main() {

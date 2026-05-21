@@ -5,8 +5,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/Oliwatcher56/calendar-app/events"
-	"github.com/Oliwatcher56/calendar-app/storage"
+	"github.com/Oliwatcher56/calendar-v-0.1.0/events"
+	"github.com/Oliwatcher56/calendar-v-0.1.0/storage"
 )
 
 var errEventNotFound = errors.New("событие не найдено")
