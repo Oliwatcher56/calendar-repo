@@ -2,18 +2,55 @@ package main
 
 import (
 	"fmt"
+	"os"
 
 	"github.com/Oliwatcher56/calendar-app/calendar"
-	"github.com/Oliwatcher56/calendar-app/events"
+	"github.com/Oliwatcher56/calendar-app/cmd"
+	"github.com/Oliwatcher56/calendar-app/storage"
 )
 
 func main() {
 
-	e, err := events.NewEvent("Module 3 done", "2026-05-12 00:55")
-	if err != nil {
-		fmt.Println("Ошибка создания события", err)
-		return
+	//js := storage.NewJsonStorage("calendar.json")
+	calendarStorage := storage.NewZipStorage("calendar.zip")
+	newCalendar := calendar.NewCalendar(calendarStorage)
+
+	logStorage := storage.NewJsonStorage("log.json")
+	newLog := cmd.NewLog(logStorage)
+
+	calendarErr := newCalendar.Load()
+	if calendarErr != nil {
+		if os.IsNotExist(calendarErr) {
+			fmt.Println("Файл не найден, программа запущена с пуcтым календарем")
+		} else {
+			fmt.Println("Ошибка загрузки:", calendarErr)
+			return
+		}
 	}
-	calendar.AddEvent("First events", e)
-	calendar.ShowEvent()
+
+	logErr := newLog.Load()
+	if logErr != nil {
+		if os.IsNotExist(logErr) {
+			fmt.Println("Файл не найден, программа запущена с пуcтым журналом")
+		} else {
+			fmt.Println("Ошибка загрузки:", logErr)
+			return
+		}
+	}
+
+	defer func() {
+		if err := newCalendar.Save(); err != nil {
+			fmt.Println("Ошибка сохранения:", err)
+		}
+	}()
+
+	defer func() {
+		if err := newLog.Save(); err != nil {
+			fmt.Println("Ошибка сохранения:", err)
+		}
+	}()
+
+	cli := cmd.NewCmd(newCalendar, newLog)
+	cli.Run()
+
 }
